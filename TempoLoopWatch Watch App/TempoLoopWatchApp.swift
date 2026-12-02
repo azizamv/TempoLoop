@@ -8,10 +8,13 @@
 import SwiftUI
 
 @main
-struct TempoLoopWatch_Watch_AppApp: App {
+struct TempoLoopWatchApp: App {
+    @State private var remote = WatchRemote()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(remote: remote)
+                .task { remote.start() }
         }
     }
 }

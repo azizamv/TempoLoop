@@ -6,21 +6,29 @@
 //
 
 import SwiftUI
-import TempoLoopShared
+import SwiftData
 
 struct ContentView: View {
-    
+    @State private var coordinator = AppCoordinator()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack(path: $coordinator.path) {
+            LibraryView { songID in
+                coordinator.showPlayer(for: songID)
+            }
+            .navigationDestination(for: AppCoordinator.Route.self) { route in
+                switch route {
+                case .player(let songID):
+                    PlayerView(songID: songID)
+                }
+            }
         }
-        .padding()
+        .tint(.purple)
+        .preferredColorScheme(.dark)
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: [Song.self, Loop.self], inMemory: true)
 }
