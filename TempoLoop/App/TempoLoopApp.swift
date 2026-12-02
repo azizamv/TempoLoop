@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct TempoLoopApp: App {
@@ -13,5 +14,6 @@ struct TempoLoopApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [Song.self, Loop.self])
     }
 }
